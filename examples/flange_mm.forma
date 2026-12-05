@@ -1,0 +1,6 @@
+units("mm")
+flange = box(40, 20, 4)
+  | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(5, 10))
+  | cut(cyl(2.5, 10), at=[(-14,-5,0), (-14,5,0), (14,-5,0), (14,5,0)])
+section(flange, 0.0)

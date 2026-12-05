@@ -1,0 +1,18 @@
+# PLACEHOLDER RATES — do not quote customers from these numbers.
+# Replace the per-gram prices, setup fee and minimum order with
+# 3DForgeHub's real rates (only the shop can supply them), then delete
+# this warning.
+#
+# Densities are physical constants for each filament. Prices below are
+# typical Canadian FDM-service placeholders, in CAD per gram.
+
+currency: CAD
+setup_fee: 10.00
+min_order: 15.00
+
+materials:
+  PETG: {density: 1.27, price_per_gram: 0.30}
+  ASA: {density: 1.05, price_per_gram: 0.35}
+  Nylon: {density: 1.14, price_per_gram: 0.45}
+  TPU_95A: {density: 1.21, price_per_gram: 0.40}
+  PC: {density: 1.20, price_per_gram: 0.50}

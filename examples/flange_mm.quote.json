@@ -1,0 +1,23 @@
+{
+  "file": "flange_mm.forma",
+  "source": "evaluated by forma-3d (strict, WT=ok)",
+  "units": "mm",
+  "triangles": 680,
+  "manifold": true,
+  "volume_cm3": 2.576,
+  "size_mm": [
+    40.0,
+    20.0,
+    4.0
+  ],
+  "material": "PETG",
+  "density_g_per_cm3": 1.27,
+  "weight_g": 3.27,
+  "price_per_gram": 0.3,
+  "material_cost": 0.98,
+  "setup_fee": 10.0,
+  "min_order": 15.0,
+  "total": 15.0,
+  "currency": "CAD",
+  "min_order_applied": true
+}
