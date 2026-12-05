@@ -37,6 +37,48 @@ Quote for flange_mm.forma  (evaluated by forma-3d ...)
 Price every material at once with `--all-materials`, or get machine-readable
 output with `--json`.
 
+## API & Docker
+
+`api.py` is an HTTP wrapper around the same quoting code (FastAPI):
+
+```
+pip install -r requirements.txt
+uvicorn api:app --reload --port 8000
+```
+
+Or one command with Docker:
+
+```
+docker compose up --build
+```
+
+Endpoints:
+
+- `GET /health` — `{"status": "ok"}`
+- `GET /materials` — the rate card
+- `POST /quote` — multipart file upload (`.forma` / `.stl` / `.glb` /
+  `.obj`); form fields `material` (default `PETG`), `units` (for bare mesh
+  files), `all_materials=true` to price every material
+- `POST /quote/script` — JSON `{"script": "<Forma-Pipe>", "material":
+  "PETG"}` for quoting a script without a file
+
+Sample payloads live in `examples/`:
+
+```
+# Upload the demo flange
+curl -F "file=@examples/flange_mm.forma" -F "material=PETG" \
+  http://localhost:8000/quote
+
+# Or send the script as JSON
+curl -X POST -H "Content-Type: application/json" \
+  --data @examples/sample-script.json http://localhost:8000/quote/script
+```
+
+`./test-api.sh` runs the whole smoke test (health, materials, both quote
+paths, all materials, and a bad-material 400) against an API on
+`localhost:8000`. Every quote response carries `"placeholder_rates": true`
+while `rates.yaml` still has placeholder prices.
+
 ## Units
 
 Forma numbers default to **metres**. The demo part declares

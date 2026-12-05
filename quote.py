@@ -190,7 +190,7 @@ def load_triangles(path, units_arg):
     raise ValueError(f"unsupported input: {ext} (want .forma, .stl, .glb, .obj)")
 
 
-def build_quote(path, rates, material, units_arg):
+def build_quote(path, rates, material, units_arg, display_name=None):
     tris, units, note = load_triangles(path, units_arg)
     if not tris:
         raise ValueError(f"no triangles found in {path}")
@@ -206,7 +206,7 @@ def build_quote(path, rates, material, units_arg):
     subtotal = material_cost + rates["setup_fee"]
     total = max(subtotal, rates["min_order"])
     return {
-        "file": os.path.basename(path),
+        "file": display_name or os.path.basename(path),
         "source": note,
         "units": units,
         "triangles": len(tris),
